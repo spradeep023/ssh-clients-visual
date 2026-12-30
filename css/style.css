@@ -73,11 +73,11 @@ html[data-theme="light"] .stage-bg{fill:#fff8d6}
 .gate{fill:rgba(239,68,68,.16);stroke:#ef4444;stroke-width:2.5;stroke-dasharray:7 5}
 .error-panel{fill:rgba(127,29,29,.88);stroke:#ef4444;stroke-width:2.5}
 text{font-family:var(--font);fill:#ffffff}
-.t-title{font-size:25px;font-weight:800}.t-title-sm{font-size:21px;font-weight:800}
-.t-label{font-size:16px;font-weight:700}.t-small{font-size:14.5px;fill:#e8e2b8}
-.t-mono{font-family:var(--mono);font-size:20px;font-weight:700}
-.t-mono-sm{font-family:var(--mono);font-size:14px}
-.t-mono-xs{font-family:var(--mono);font-size:13.5px;fill:#ffe45c}
+.t-title{font-size:22px;font-weight:800}.t-title-sm{font-size:19px;font-weight:800}
+.t-label{font-size:14.5px;font-weight:700}.t-small{font-size:13.5px;fill:#e8e2b8}
+.t-mono{font-family:var(--mono);font-size:18px;font-weight:700}
+.t-mono-sm{font-family:var(--mono);font-size:12.5px}
+.t-mono-xs{font-family:var(--mono);font-size:12.5px;fill:#ffe45c}
 .t-flow{font-size:16px;font-weight:800;fill:#ffd400}
 .dark{fill:#111111}.green{fill:#4ade80}.red{fill:#fca5a5}
 .mover text{filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
@@ -132,3 +132,15 @@ html[data-theme="light"] .cap-grid section{background:#fff}
 .roof{fill:#ff9900}.stand{fill:#ff9900}
 .dash.gold{stroke:#ff9900}.dash.teal{stroke:#ffd400}
 .t-flow{fill:#ff9900}
+
+/* Neat boxes: wording always stays inside (2026-12-30 fix) */
+.layout{grid-template-columns:320px minmax(0,1fr)}
+.sidebar,.stage-wrap,.caption,.cap-grid section{min-width:0}
+.step-btn>span:last-child{min-width:0;flex:1}
+.step-btn .ttl,.step-btn .subt{line-height:1.35;overflow-wrap:anywhere}
+.legend li,.story-key p,.cap-grid p,.sub{overflow-wrap:anywhere}
+.cap-grid section{overflow-wrap:anywhere}
+pre{overflow-wrap:anywhere;word-break:break-word}
+.controls .btn{min-width:0;overflow-wrap:anywhere}
+footer{flex-wrap:wrap}
+h1,.caption h2{overflow-wrap:anywhere}
