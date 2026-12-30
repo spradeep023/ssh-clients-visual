@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSH Clients Visual — Four Ways Into Your EC2 Shop</title>
+<meta name="description" content="Animated beginner-friendly diagram: CMD, Git Bash, MobaXterm and PuTTY connecting to an AWS EC2 instance over SSH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <p class="eyebrow">AWS EC2 · SSH · Beginner Visual</p>
+    <h1>Four Ways Into Your EC2 Shop 🔑</h1>
+    <p class="sub">Pradeep owns a shop he rents on AWS. Follow how he enters it securely from home — with CMD, Git Bash, MobaXterm and PuTTY.</p>
+  </div>
+  <button id="themeToggle" class="btn ghost" aria-label="Toggle light and dark theme">☀️ Light</button>
+</header>
+<main class="layout">
+  <aside class="sidebar" aria-label="Lesson steps">
+    <div class="controls">
+      <button id="playBtn" class="btn primary" aria-pressed="true">⏸ Pause</button>
+      <button id="resetBtn" class="btn">↺ Reset</button>
+      <button id="prevBtn" class="btn" aria-label="Previous step">← Prev</button>
+      <button id="nextBtn" class="btn" aria-label="Next step">Next →</button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <nav id="stepList" class="step-list" aria-label="Steps"></nav>
+    <section class="legend" aria-label="Legend of moving objects">
+      <h2>Legend — moving objects</h2>
+      <ul>
+        <li><span class="ico">🔑</span> Key = authentication (.pem / .ppk)</li>
+        <li><span class="ico">✉️</span> Envelope = SSH request travelling</li>
+        <li><span class="ico">✅</span> Green check = connected</li>
+        <li><span class="ico">❌</span> Red cross = blocked / error</li>
+        <li><span class="ico">🔒</span> Lock = security group filtering</li>
+        <li><span class="ico">🔍</span> Magnifying glass = troubleshooting</li>
+      </ul>
+      <div class="story-key">
+        <h3>The story in one line</h3>
+        <p><strong>EC2</strong> = rented shop · <strong>Public IPv4</strong> = shop address · <strong>Port 22</strong> = staff entrance · <strong>SSH</strong> = secure key-door · <strong>.pem</strong> = shop key · <strong>ec2-user</strong> = shop manager's name</p>
+      </div>
+    </section>
+  </aside>
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <svg id="diagram" viewBox="0 0 1100 620" role="img" aria-labelledby="svgTitle svgDesc" preserveAspectRatio="xMidYMid meet">
+        <title id="svgTitle">How four SSH clients connect from Pradeep's home computer to his EC2 shop</title>
+        <desc id="svgDesc">Home computer left, internet middle, security group gate at port 22, EC2 Amazon Linux shop right, four SSH client cards below.</desc>
+        <defs>
+          <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" class="dot"/></pattern>
+          <linearGradient id="shopGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a00"/><stop offset="1" stop-color="#111111"/></linearGradient>
+          <linearGradient id="homeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241600"/><stop offset="1" stop-color="#050505"/></linearGradient>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd400"/></marker>
+          <path id="pathHomeNet" d="M255 250 C 360 190, 420 210, 500 245" fill="none"/>
+          <path id="pathNetGate" d="M610 245 C 660 245, 690 255, 735 270" fill="none"/>
+          <path id="pathGateShop" d="M770 285 C 800 300, 825 310, 860 315" fill="none"/>
+          <path id="pathFull" d="M255 285 C 420 340, 650 340, 860 330" fill="none"/>
+          <path id="pathKey" d="M150 390 C 330 430, 650 420, 850 360" fill="none"/>
+          <path id="pathBlock" d="M610 300 C 670 320, 710 330, 740 335" fill="none"/>
+        </defs>
+        <rect x="0" y="0" width="1100" height="620" class="stage-bg"/>
+        <rect x="0" y="0" width="1100" height="620" fill="url(#dots)"/>
+        <g class="paths" aria-hidden="true">
+          <use href="#pathHomeNet" class="dash gold" marker-end="url(#arrow)"/>
+          <use href="#pathNetGate" class="dash gold" marker-end="url(#arrow)"/>
+          <use href="#pathGateShop" class="dash teal" marker-end="url(#arrow)"/>
+          <use href="#pathFull" class="dash faint"/>
+        </g>
+        <g data-step="1" class="comp">
+          <rect x="45" y="150" width="215" height="215" rx="20" fill="url(#homeGrad)" class="card-stroke"/>
+          <text x="152" y="185" class="t-title" text-anchor="middle">🏠 Pradeep at Home</text>
+          <rect x="85" y="205" width="135" height="88" rx="10" class="screen"/>
+          <text x="152" y="242" class="t-mono-sm" text-anchor="middle">$ ssh -i key.pem</text>
+          <text x="152" y="266" class="t-mono-sm" text-anchor="middle">ec2-user@PUBLIC-IP</text>
+          <rect x="130" y="293" width="45" height="12" rx="4" class="stand"/>
+          <text x="152" y="335" class="t-label" text-anchor="middle">Home computer</text>
+          <g transform="translate(70,382)"><rect x="0" y="0" width="165" height="58" rx="12" class="keyfile"/><text x="82" y="25" class="t-label dark" text-anchor="middle">🔑 key.pem</text><text x="82" y="45" class="t-small dark" text-anchor="middle">the shop key — never share!</text></g>
+          <g transform="translate(455,185)"><ellipse cx="80" cy="62" rx="92" ry="55" class="cloud"/><ellipse cx="38" cy="78" rx="52" ry="36" class="cloud"/><ellipse cx="122" cy="78" rx="54" ry="38" class="cloud"/><text x="80" y="62" class="t-title dark" text-anchor="middle">🌐 Internet</text><text x="80" y="86" class="t-small dark" text-anchor="middle">SSH request travels here</text></g>
+          <rect x="790" y="105" width="275" height="320" rx="22" fill="url(#shopGrad)" class="card-stroke"/>
+          <path d="M790 160 L927 105 L1065 160 L1065 185 L790 185 Z" class="roof"/>
+          <text x="927" y="150" class="t-title" text-anchor="middle">☁️ AWS EC2 Shop</text>
+          <rect x="825" y="205" width="205" height="118" rx="12" class="screen"/>
+          <text x="927" y="235" class="t-mono" text-anchor="middle">Amazon Linux</text>
+          <text x="927" y="262" class="t-mono-sm green" text-anchor="middle">● Running</text>
+          <text x="927" y="290" class="t-mono-sm" text-anchor="middle">[ec2-user@ip-… ~]$</text>
+          <text x="927" y="312" class="t-mono-sm" text-anchor="middle">Welcome, manager!</text>
+          <g class="pill"><rect x="820" y="340" width="215" height="34" rx="17"/><text x="927" y="362" text-anchor="middle" class="t-label">📍 Public IPv4 = shop address</text></g>
+          <g class="pill gold-pill"><rect x="845" y="384" width="165" height="34" rx="17"/><text x="927" y="406" text-anchor="middle" class="t-label dark">🚪 Port 22 · SSH door</text></g>
+          <g class="mover" font-size="30"><text text-anchor="middle">✉️<animateMotion dur="4s" repeatCount="indefinite"><mpath href="#pathHomeNet"/></animateMotion></text></g>
+          <g class="mover" font-size="28"><text text-anchor="middle">🔑<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathKey"/></animateMotion></text></g>
+        </g>
+        <g data-step="2" class="comp client"><rect x="45" y="468" width="245" height="128" rx="16" class="client-card cmd"/><text x="65" y="500" class="t-title-sm">2 · ⌨️ CMD</text><text x="65" y="528" class="t-mono-xs">cd Downloads</text><text x="65" y="550" class="t-mono-xs">ssh -i "key.pem" ec2-user@IP</text><text x="65" y="578" class="t-small">First time? Type: yes ✅</text></g>
+        <g data-step="3" class="comp client"><rect x="305" y="468" width="245" height="128" rx="16" class="client-card gitbash"/><text x="325" y="500" class="t-title-sm">3 · 🐙 Git Bash</text><text x="325" y="528" class="t-mono-xs">ssh -i "key.pem" ec2-user@IP</text><text x="325" y="550" class="t-mono-xs">chmod 400 key.pem</text><text x="325" y="578" class="t-small">if key permission error ⚠️</text></g>
+        <g data-step="4" class="comp client"><rect x="565" y="468" width="245" height="128" rx="16" class="client-card moba"/><text x="585" y="500" class="t-title-sm">4 · 🖱️ MobaXterm</text><text x="585" y="528" class="t-small">Session → SSH → Public IP</text><text x="585" y="550" class="t-small">User: ec2-user · ☑ Use private key</text><text x="585" y="578" class="t-small">Select key.pem → Connect ✅</text></g>
+        <g data-step="5" class="comp client"><rect x="825" y="468" width="245" height="128" rx="16" class="client-card putty"/><text x="845" y="500" class="t-title-sm">5 · 🖥️ PuTTY</text><text x="845" y="528" class="t-small">PuTTYgen: .pem → .ppk 🔑</text><text x="845" y="550" class="t-mono-xs">ec2-user@PUBLIC-IP · Port 22</text><text x="845" y="578" class="t-small">SSH → Auth → .ppk → Open ✅</text></g>
+        <g data-step="6" class="comp">
+          <rect x="688" y="205" width="92" height="185" rx="16" class="gate"/>
+          <text x="734" y="238" class="t-title-sm" text-anchor="middle">🔒</text>
+          <text x="734" y="264" class="t-label" text-anchor="middle">Security</text>
+          <text x="734" y="284" class="t-label" text-anchor="middle">Group</text>
+          <text x="734" y="316" class="t-mono-xs" text-anchor="middle">SSH TCP 22</text>
+          <text x="734" y="340" class="t-small green" text-anchor="middle">My IP only ✅</text>
+          <text x="734" y="364" class="t-small red" text-anchor="middle">Others ❌</text>
+          <g class="mover" font-size="28"><text text-anchor="middle">🔒<animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#pathNetGate"/></animateMotion></text></g>
+          <g class="mover" font-size="28"><text text-anchor="middle">❌<animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pathBlock"/></animateMotion></text></g>
+          <g class="mover" font-size="28"><text text-anchor="middle">✅<animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#pathGateShop"/></animateMotion></text></g>
+        </g>
+        <g data-step="7" class="comp">
+          <rect x="330" y="38" width="440" height="118" rx="16" class="error-panel"/>
+          <text x="550" y="68" class="t-title-sm red" text-anchor="middle">🔍 Common Errors — check these first</text>
+          <text x="355" y="94" class="t-small">❌ Permission denied → wrong key / wrong username</text>
+          <text x="355" y="116" class="t-small">❌ Timeout → security group / IP changed / instance stopped</text>
+          <text x="355" y="138" class="t-small">❌ Unprotected key → chmod 400 key.pem</text>
+          <g class="mover" font-size="30"><text text-anchor="middle">🔍<animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pathFull"/></animateMotion></text></g>
+        </g>
+        <g data-step="8" class="comp">
+          <text x="152" y="132" class="t-flow" text-anchor="middle">1 Home</text>
+          <text x="380" y="165" class="t-flow" text-anchor="middle">2 SSH client</text>
+          <text x="545" y="165" class="t-flow" text-anchor="middle">3 Internet</text>
+          <text x="734" y="190" class="t-flow" text-anchor="middle">4 SG · Port 22</text>
+          <text x="927" y="88" class="t-flow" text-anchor="middle">5 EC2 terminal ✅</text>
+          <g class="mover" font-size="34"><text text-anchor="middle">✅<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathFull"/></animateMotion></text></g>
+          <g class="mover" font-size="30"><text text-anchor="middle">✉️<animateMotion dur="5s" begin="1.2s" repeatCount="indefinite"><mpath href="#pathFull"/></animateMotion></text></g>
+        </g>
+      </svg>
+    </div>
+    <article class="caption" aria-live="polite">
+      <p class="step-kicker" id="capKicker">Step 1 of 8</p>
+      <h2 id="capTitle"></h2>
+      <div class="cap-grid">
+        <section><h3>💬 In Plain Words</h3><p id="capPlain"></p></section>
+        <section><h3>🛠️ Technical Explanation</h3><p id="capTech"></p></section>
+        <section><h3>⌨️ Commands</h3><pre id="capCmd"></pre></section>
+        <section><h3>👀 Watch the Picture</h3><p id="capWatch"></p></section>
+      </div>
+    </article>
+  </section>
+</main>
+<footer><span>Built for beginners · AWS EC2 SSH visual</span><strong>#BuildWithPradeep</strong></footer>
+<script src="js/app.js"></script>
+</body>
+</html>
