@@ -72,14 +72,14 @@
         </g>
         <g data-step="1" class="comp">
           <rect x="45" y="150" width="215" height="215" rx="20" fill="url(#homeGrad)" class="card-stroke"/>
-          <text x="152" y="185" class="t-title" text-anchor="middle">🏠 Pradeep at Home</text>
-          <rect x="85" y="205" width="135" height="88" rx="10" class="screen"/>
+          <text x="152" y="185" class="t-title" font-size="19" text-anchor="middle">Pradeep at Home</text>
+          <rect x="62" y="205" width="180" height="88" rx="10" class="screen"/>
           <text x="152" y="242" class="t-mono-sm" text-anchor="middle">$ ssh -i key.pem</text>
           <text x="152" y="266" class="t-mono-sm" text-anchor="middle">ec2-user@PUBLIC-IP</text>
           <rect x="130" y="293" width="45" height="12" rx="4" class="stand"/>
           <text x="152" y="335" class="t-label" text-anchor="middle">Home computer</text>
-          <g transform="translate(70,382)"><rect x="0" y="0" width="165" height="58" rx="12" class="keyfile"/><text x="82" y="25" class="t-label dark" text-anchor="middle">🔑 key.pem</text><text x="82" y="45" class="t-small dark" text-anchor="middle">the shop key — never share!</text></g>
-          <g transform="translate(455,185)"><ellipse cx="80" cy="62" rx="92" ry="55" class="cloud"/><ellipse cx="38" cy="78" rx="52" ry="36" class="cloud"/><ellipse cx="122" cy="78" rx="54" ry="38" class="cloud"/><text x="80" y="62" class="t-title dark" text-anchor="middle">🌐 Internet</text><text x="80" y="86" class="t-small dark" text-anchor="middle">SSH request travels here</text></g>
+          <g transform="translate(50,382)"><rect x="0" y="0" width="205" height="58" rx="12" class="keyfile"/><text x="102" y="25" class="t-label dark" text-anchor="middle">🔑 key.pem</text><text x="102" y="45" class="t-small dark" text-anchor="middle">shop key · never share</text></g>
+          <g transform="translate(455,185)"><ellipse cx="80" cy="62" rx="92" ry="55" class="cloud"/><ellipse cx="38" cy="78" rx="52" ry="36" class="cloud"/><ellipse cx="122" cy="78" rx="54" ry="38" class="cloud"/><text x="80" y="62" class="t-title dark" text-anchor="middle">🌐 Internet</text><text x="80" y="86" class="t-small dark" text-anchor="middle">request travels here</text></g>
           <rect x="790" y="105" width="275" height="320" rx="22" fill="url(#shopGrad)" class="card-stroke"/>
           <path d="M790 160 L927 105 L1065 160 L1065 185 L790 185 Z" class="roof"/>
           <text x="927" y="150" class="t-title" text-anchor="middle">☁️ AWS EC2 Shop</text>
@@ -88,33 +88,33 @@
           <text x="927" y="262" class="t-mono-sm green" text-anchor="middle">● Running</text>
           <text x="927" y="290" class="t-mono-sm" text-anchor="middle">[ec2-user@ip-… ~]$</text>
           <text x="927" y="312" class="t-mono-sm" text-anchor="middle">Welcome, manager!</text>
-          <g class="pill"><rect x="820" y="340" width="215" height="34" rx="17"/><text x="927" y="362" text-anchor="middle" class="t-label">📍 Public IPv4 = shop address</text></g>
-          <g class="pill gold-pill"><rect x="845" y="384" width="165" height="34" rx="17"/><text x="927" y="406" text-anchor="middle" class="t-label dark">🚪 Port 22 · SSH door</text></g>
+          <g class="pill"><rect x="800" y="340" width="255" height="34" rx="17"/><text x="927" y="362" text-anchor="middle" class="t-label">📍 Public IPv4 = address</text></g>
+          <g class="pill gold-pill"><rect x="820" y="384" width="215" height="34" rx="17"/><text x="927" y="406" text-anchor="middle" class="t-label dark">🚪 Port 22 · SSH door</text></g>
           <g class="mover" font-size="30"><text text-anchor="middle">✉️<animateMotion dur="4s" repeatCount="indefinite"><mpath href="#pathHomeNet"/></animateMotion></text></g>
           <g class="mover" font-size="28"><text text-anchor="middle">🔑<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathKey"/></animateMotion></text></g>
         </g>
-        <g data-step="2" class="comp client"><rect x="45" y="468" width="245" height="128" rx="16" class="client-card cmd"/><text x="65" y="500" class="t-title-sm">2 · ⌨️ CMD</text><text x="65" y="528" class="t-mono-xs">cd Downloads</text><text x="65" y="550" class="t-mono-xs">ssh -i "key.pem" ec2-user@IP</text><text x="65" y="578" class="t-small">First time? Type: yes ✅</text></g>
-        <g data-step="3" class="comp client"><rect x="305" y="468" width="245" height="128" rx="16" class="client-card gitbash"/><text x="325" y="500" class="t-title-sm">3 · 🐙 Git Bash</text><text x="325" y="528" class="t-mono-xs">ssh -i "key.pem" ec2-user@IP</text><text x="325" y="550" class="t-mono-xs">chmod 400 key.pem</text><text x="325" y="578" class="t-small">if key permission error ⚠️</text></g>
-        <g data-step="4" class="comp client"><rect x="565" y="468" width="245" height="128" rx="16" class="client-card moba"/><text x="585" y="500" class="t-title-sm">4 · 🖱️ MobaXterm</text><text x="585" y="528" class="t-small">Session → SSH → Public IP</text><text x="585" y="550" class="t-small">User: ec2-user · ☑ Use private key</text><text x="585" y="578" class="t-small">Select key.pem → Connect ✅</text></g>
-        <g data-step="5" class="comp client"><rect x="825" y="468" width="245" height="128" rx="16" class="client-card putty"/><text x="845" y="500" class="t-title-sm">5 · 🖥️ PuTTY</text><text x="845" y="528" class="t-small">PuTTYgen: .pem → .ppk 🔑</text><text x="845" y="550" class="t-mono-xs">ec2-user@PUBLIC-IP · Port 22</text><text x="845" y="578" class="t-small">SSH → Auth → .ppk → Open ✅</text></g>
+        <g data-step="2" class="comp client"><rect x="45" y="468" width="245" height="128" rx="16" class="client-card cmd"/><text x="65" y="494" class="t-title-sm">2 · ⌨️ CMD</text><text x="65" y="518" class="t-mono-xs">cd Downloads</text><text x="65" y="538" class="t-mono-xs">ssh -i "key.pem"</text><text x="65" y="558" class="t-mono-xs">ec2-user@PUBLIC-IP</text><text x="65" y="580" class="t-small">First time? Type: yes ✅</text></g>
+        <g data-step="3" class="comp client"><rect x="305" y="468" width="245" height="128" rx="16" class="client-card gitbash"/><text x="325" y="494" class="t-title-sm">3 · 🐙 Git Bash</text><text x="325" y="518" class="t-mono-xs">ssh -i "key.pem"</text><text x="325" y="538" class="t-mono-xs">ec2-user@PUBLIC-IP</text><text x="325" y="558" class="t-mono-xs">chmod 400 key.pem</text><text x="325" y="580" class="t-small">if key permission error</text></g>
+        <g data-step="4" class="comp client"><rect x="565" y="468" width="245" height="128" rx="16" class="client-card moba"/><text x="585" y="494" class="t-title-sm">4 · 🖱️ MobaXterm</text><text x="585" y="518" class="t-small">Session → SSH</text><text x="585" y="538" class="t-small">Remote host: Public IP</text><text x="585" y="558" class="t-small">User: ec2-user · Port 22</text><text x="585" y="580" class="t-small">☑ Private key: key.pem</text></g>
+        <g data-step="5" class="comp client"><rect x="825" y="468" width="245" height="128" rx="16" class="client-card putty"/><text x="845" y="494" class="t-title-sm">5 · 🖥️ PuTTY</text><text x="845" y="518" class="t-small">PuTTYgen: .pem → .ppk</text><text x="845" y="538" class="t-mono-xs">ec2-user@PUBLIC-IP</text><text x="845" y="558" class="t-small">Port 22 · SSH → Auth</text><text x="845" y="580" class="t-small">Select .ppk → Open ✅</text></g>
         <g data-step="6" class="comp">
-          <rect x="688" y="205" width="92" height="185" rx="16" class="gate"/>
+          <rect x="678" y="205" width="112" height="185" rx="16" class="gate"/>
           <text x="734" y="238" class="t-title-sm" text-anchor="middle">🔒</text>
           <text x="734" y="264" class="t-label" text-anchor="middle">Security</text>
           <text x="734" y="284" class="t-label" text-anchor="middle">Group</text>
           <text x="734" y="316" class="t-mono-xs" text-anchor="middle">SSH TCP 22</text>
-          <text x="734" y="340" class="t-small green" text-anchor="middle">My IP only ✅</text>
+          <text x="734" y="340" class="t-small green" text-anchor="middle">My IP only</text>
           <text x="734" y="364" class="t-small red" text-anchor="middle">Others ❌</text>
           <g class="mover" font-size="28"><text text-anchor="middle">🔒<animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#pathNetGate"/></animateMotion></text></g>
           <g class="mover" font-size="28"><text text-anchor="middle">❌<animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pathBlock"/></animateMotion></text></g>
           <g class="mover" font-size="28"><text text-anchor="middle">✅<animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#pathGateShop"/></animateMotion></text></g>
         </g>
         <g data-step="7" class="comp">
-          <rect x="330" y="38" width="440" height="118" rx="16" class="error-panel"/>
-          <text x="550" y="68" class="t-title-sm red" text-anchor="middle">🔍 Common Errors — check these first</text>
-          <text x="355" y="94" class="t-small">❌ Permission denied → wrong key / wrong username</text>
-          <text x="355" y="116" class="t-small">❌ Timeout → security group / IP changed / instance stopped</text>
-          <text x="355" y="138" class="t-small">❌ Unprotected key → chmod 400 key.pem</text>
+          <rect x="285" y="36" width="500" height="122" rx="16" class="error-panel"/>
+          <text x="535" y="66" class="t-title-sm red" text-anchor="middle">🔍 Common Errors — check these first</text>
+          <text x="312" y="92" class="t-small">❌ Permission denied → wrong key / username</text>
+          <text x="312" y="114" class="t-small">❌ Timeout → security group / IP / stopped instance</text>
+          <text x="312" y="136" class="t-small">❌ Unprotected key → chmod 400 key.pem</text>
           <g class="mover" font-size="30"><text text-anchor="middle">🔍<animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pathFull"/></animateMotion></text></g>
         </g>
         <g data-step="8" class="comp">
