@@ -3,7 +3,7 @@
 const STEPS = [
   {
     title: "EC2 and Key Pair — the shop and its key",
-    subtitle: "EC2 running, public IP, port 22, .pem key",
+    subtitle: "EC2, public IP, port 22, .pem",
     plain: "Pradeep rented a shop on AWS — that is his EC2 instance running Amazon Linux. The public IPv4 is the shop's address, port 22 is the staff entrance, and the downloaded .pem file is the one shop key. Without that key, nobody can enter.",
     tech: "Launch an Amazon Linux EC2 instance, create/download a key pair (.pem), note the Public IPv4 address, and keep the security group ready for SSH (TCP 22). The private key proves your identity — AWS never stores a copy you can re-download.",
     cmd: "# In AWS Console:\nEC2 → Launch instance → Amazon Linux\nKey pair → Create new → download key.pem\nNote: Public IPv4 + Port 22 (SSH)",
@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: "CMD — enter with Command Prompt",
-    subtitle: "ssh -i \"key.pem\" ec2-user@PUBLIC-IP",
+    subtitle: "ssh -i key.pem ec2-user@IP",
     plain: "Pradeep opens Command Prompt on his Windows home computer, walks to the folder where the shop key is kept, and knocks on the shop door using the key and the manager's name, ec2-user.",
     tech: "Windows Command Prompt has OpenSSH built in. -i selects the identity (private key) file. On first connection, verify the host fingerprint prompt and type yes to trust the server.",
     cmd: "cd Downloads\nssh -i \"key.pem\" ec2-user@PUBLIC-IP\n# First time only: type yes",
@@ -27,7 +27,7 @@ const STEPS = [
   },
   {
     title: "MobaXterm — enter by clicking, no typing",
-    subtitle: "Session → SSH → IP, ec2-user, select .pem",
+    subtitle: "Session → SSH → select .pem",
     plain: "MobaXterm is like a reception desk: Pradeep fills a small form — shop address, manager name, and shows the shop key — then clicks Connect.",
     tech: "Create a saved SSH session: Remote host = Public IPv4, Specify username = ec2-user, Port 22, Advanced SSH settings → tick 'Use private key' and select the .pem file directly (no conversion needed).",
     cmd: "# No commands — GUI steps:\nSession → SSH\nRemote host: PUBLIC-IP\nUsername: ec2-user · Port: 22\n☑ Use private key → select key.pem → OK",
@@ -35,7 +35,7 @@ const STEPS = [
   },
   {
     title: "PuTTY — first reshape the key (.pem → .ppk)",
-    subtitle: "PuTTYgen converts, then PuTTY connects",
+    subtitle: "PuTTYgen .pem → .ppk, then connect",
     plain: "PuTTY cannot use the shop key in its original shape. Pradeep first reshapes it with PuTTYgen into a .ppk key, then unlocks the shop door with PuTTY.",
     tech: "PuTTYgen: Load key.pem (All Files) → Save private key as key.ppk. PuTTY: Host Name ec2-user@PUBLIC-IP, Port 22, Connection → SSH → Auth → Credentials → select key.ppk → Open → Accept host key.",
     cmd: "# PuTTYgen: Load key.pem → Save private key → key.ppk\n# PuTTY:\nHost Name: ec2-user@PUBLIC-IP\nPort: 22\nConnection → SSH → Auth → key.ppk → Open",
